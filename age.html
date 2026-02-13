@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffb347;
+            color: #000;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ffcc33;
+        }
+
+        p {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            padding: 10px 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Age Checker</h1>
+    <button onclick="checkAge()">Check Age</button>
+    <p id="result"></p>
+
+    <script>
+        function checkAge() {
+            let age = prompt("Please enter your age:");
+            age = Number(age);
+
+            const result = document.getElementById("result");
+
+            if (isNaN(age)) {
+                result.textContent = "That is not a valid number!";
+                return;
+            }
+
+            if (age < 0) {
+                result.textContent = "Age cannot be negative!";
+            } else if (age < 13) {
+                result.textContent = "You are a child.";
+            } else if (age < 20) {
+                result.textContent = "You are a teenager.";
+            } else if (age < 60) {
+                result.textContent = "You are an adult.";
+            } else {
+                result.textContent = "You are a senior.";
+            }
+        }
+    </script>
+    
+</body>
+</html>
